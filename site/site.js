@@ -84,6 +84,7 @@
     document.documentElement.classList.remove('dil-degisiyor');
   }
   document.querySelector('.dil').addEventListener('click', e => {
+    try { localStorage.setItem('dx-dil', document.documentElement.lang === 'tr' ? 'en' : 'tr'); } catch {} // index.html başındaki dil seçimi bunu okur
     if (e.ctrlKey || e.metaKey || e.shiftKey || location.protocol === 'file:') return;
     e.preventDefault(); const adres = e.currentTarget.href;
     degis(adres, true).catch(() => { location.href = adres; });

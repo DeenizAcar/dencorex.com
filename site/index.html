@@ -2,6 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+/* İlk açılış dili: önce ziyaretçinin düğmeyle seçtiği, yoksa tarayıcının dili. Arama motorları yönlendirilmez. */
+(() => {
+  if (document.documentElement.lang !== 'tr' || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+  let dil; try { dil = localStorage.getItem('dx-dil'); } catch {}
+  dil ||= (navigator.languages || [navigator.language]).some(d => /^tr\b/i.test(d)) ? 'tr' : 'en';
+  if (dil === 'en') location.replace('en/' + location.search + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DencoreX Software | Web, uygulama ve oyun</title>
 <meta name="description" content="Emirhan Öz, Deniz Acar ve Haktan Yürür. Web sitesi, uygulama, iş aracı ve oyun geliştiren üç kişilik yazılım ekibi.">
